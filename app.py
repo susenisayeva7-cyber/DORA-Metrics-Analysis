@@ -313,22 +313,24 @@ def create_pdf_report(data):
         bottomMargin=15 * mm
     )
 
-    # Azərbaycan hərfləri üçün Arial şrifti
-    font_path = "C:/Windows/Fonts/arial.ttf"
-    bold_font_path = "C:/Windows/Fonts/arialbd.ttf"
+    
+   # Azərbaycan hərfləri üçün Unicode dəstəkləyən şrift
+    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    bold_font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
     if not os.path.exists(font_path):
-        raise FileNotFoundError(
-            "Arial şrifti tapılmadı."
-        )
+        raise FileNotFoundError("DejaVu Sans şrifti tapılmadı.")
+
+    if not os.path.exists(bold_font_path):
+        raise FileNotFoundError("DejaVu Sans Bold şrifti tapılmadı.")
 
     pdfmetrics.registerFont(
         TTFont("ArialCustom", font_path)
-    )
+)
 
     pdfmetrics.registerFont(
         TTFont("ArialCustom-Bold", bold_font_path)
-    )
+)
 
     styles = getSampleStyleSheet()
 
@@ -339,7 +341,7 @@ def create_pdf_report(data):
         fontSize=19,
         alignment=TA_CENTER,
         spaceAfter=15
-    )
+)
 
     normal_style = ParagraphStyle(
         "CustomNormal",
@@ -347,16 +349,16 @@ def create_pdf_report(data):
         fontName="ArialCustom",
         fontSize=9,
         leading=13
-    )
+)
 
     heading_style = ParagraphStyle(
         "CustomHeading",
-        parent=styles["Heading2"],
-        fontName="ArialCustom-Bold",
-        fontSize=12,
-        spaceBefore=10,
-        spaceAfter=6
-    )
+         parent=styles["Heading2"],
+         fontName="ArialCustom-Bold",
+         fontSize=12,
+         spaceBefore=10,
+         spaceAfter=6
+)
 
     story = []
 
@@ -364,18 +366,19 @@ def create_pdf_report(data):
         Paragraph(
             "DORA METRİKLƏRİ ÜZRƏ HESABAT",
             title_style
-        )
     )
+)
 
     story.append(
         Paragraph(
             "Proqram təminatı komandalarının performans "
             "qiymətləndirilməsi",
             normal_style
-        )
     )
+)
 
     story.append(Spacer(1, 15))
+
 
     # Ümumi məlumatlar
     story.append(
